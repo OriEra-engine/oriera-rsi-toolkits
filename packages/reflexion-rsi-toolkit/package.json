@@ -1,0 +1,44 @@
+{
+  "name": "reflexion-rsi-toolkit",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Reflexion RSI Toolkit: Reflexion (Shinn et al., 2023) run the way the paper does — after every measured trial a Reflector distills the score matrix and the failed cases' statements into one written reflection in the Target's episodic buffer, the Target reads that buffer before its next trial, and the best-scoring trial is kept.",
+  "keywords": [
+    "penguin-plugin",
+    "penguinharness",
+    "rsi",
+    "skills"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "OriEra World Engine",
+    "url": "https://github.com/OriEra-engine"
+  },
+  "homepage": "https://github.com/OriEra-engine/oriera-rsi-toolkits/tree/main/packages/reflexion-rsi-toolkit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OriEra-engine/oriera-rsi-toolkits.git",
+    "directory": "packages/reflexion-rsi-toolkit"
+  },
+  "bugs": {
+    "url": "https://github.com/OriEra-engine/oriera-rsi-toolkits/issues"
+  },
+  "files": [
+    "icon.svg",
+    "skills",
+    "ifaces.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "penguin-gen-ifaces --project tsconfig.json --out ifaces.json",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@prismshadow/penguin-core": "^0.2.19",
+    "typescript": "^5.6.0"
+  }
+}

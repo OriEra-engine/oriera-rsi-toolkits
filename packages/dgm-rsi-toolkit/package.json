@@ -1,0 +1,44 @@
+{
+  "name": "dgm-rsi-toolkit",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The DGM RSI Toolkit: the Darwin Gödel Machine (Sakana AI, 2025) run the way the paper does — an archive of the Target's harness variants, parents drawn by score and diversity, a fresh Modifier session editing a parent into one candidate, every candidate measured on the frozen Benchmark, and admitted variants joining the archive for open-ended search.",
+  "keywords": [
+    "penguin-plugin",
+    "penguinharness",
+    "rsi",
+    "skills"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "OriEra World Engine",
+    "url": "https://github.com/OriEra-engine"
+  },
+  "homepage": "https://github.com/OriEra-engine/oriera-rsi-toolkits/tree/main/packages/dgm-rsi-toolkit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OriEra-engine/oriera-rsi-toolkits.git",
+    "directory": "packages/dgm-rsi-toolkit"
+  },
+  "bugs": {
+    "url": "https://github.com/OriEra-engine/oriera-rsi-toolkits/issues"
+  },
+  "files": [
+    "icon.svg",
+    "skills",
+    "ifaces.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "penguin-gen-ifaces --project tsconfig.json --out ifaces.json",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@prismshadow/penguin-core": "^0.2.19",
+    "typescript": "^5.6.0"
+  }
+}
