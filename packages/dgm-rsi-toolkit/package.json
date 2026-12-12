@@ -1,8 +1,8 @@
 {
   "name": "dgm-rsi-toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "description": "The DGM RSI Toolkit: the Darwin Gödel Machine (Sakana AI, 2025) run the way the paper does — an archive of the Target's harness variants, parents drawn by score and diversity, a fresh Modifier session editing a parent into one candidate, every candidate measured on the frozen Benchmark, and admitted variants joining the archive for open-ended search.",
+  "description": "The DGM RSI Toolkit: the Darwin Gödel Machine (Sakana AI, 2025) run the way the paper does — an archive of the Target's harness variants, parents drawn by weighted random over sigmoid-scaled score and admitted-child count, a fresh Modifier session editing a parent into one candidate, every candidate measured on the frozen Benchmark, and every valid child joining the archive whatever it scored, for open-ended search.",
   "keywords": [
     "penguin-plugin",
     "penguinharness",

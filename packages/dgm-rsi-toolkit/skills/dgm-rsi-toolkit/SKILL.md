@@ -4,9 +4,9 @@ description: >-
   Organize a Darwin Gödel Machine (Sakana AI, 2025) experiment with a dedicated optimization
   Session: an archive holds the Target's harness variants, parents are drawn from it by score
   and case-pass diversity, a fresh Modifier session edits the parent's files into one candidate,
-  every candidate is measured on the frozen Benchmark, and admitted variants join the archive
+  every candidate is measured on the frozen Benchmark, and every valid child joins the archive
   for open-ended, multi-branch search.
-version: 2026.11.24.1
+version: 2026.12.13.1
 ---
 
 # DGM
@@ -35,7 +35,7 @@ If the message only names this Skill, ask for the Target and the Benchmark, and 
 | --- | --- | --- |
 | `T`: generations | 80 in the paper's reported runs | 2 |
 | archive | every valid child stays archived and parent-eligible (§3, Algorithm 1) | the same |
-| parent selection | greedy, or weighted random by sigmoid-scaled score and child count (§C.2; the greedy-only ablation is §A.3) | alternate greedy (odd generations) and weighted random (even) |
+| parent selection | weighted random by sigmoid-scaled score and admitted-child count, every archived variant keeping a non-zero probability (§C.2; greedy-only is the §A.3 ablation, DGM Greedy) | the same; `parent_selection: greedy` runs the ablation |
 | diversity signal | embedding similarity of agent code and performance | Jaccard distance of case-level pass sets (declared adaptation: no embeddings in this harness) |
 | children per parent | 1 candidate per selected parent per iteration | 1 |
 | evaluator | SWE-bench Verified / Polyglot via the paper's unit-test harness | this Project's frozen Benchmark through the shared evaluation protocol |
@@ -79,7 +79,7 @@ test_benchmark_id: <id or null>
 case_ids: [<case ids>]
 runs: <k>
 runtime: { target: { provider, model_id, thinking_level }, modifier: { provider, model_id } }
-parameters: { generations: <T>, parent_selection: alternating_greedy_weighted, diversity: case_pass_jaccard, children_per_parent: 1 }
+parameters: { generations: <T>, parent_selection: score_child_prop, diversity: case_pass_jaccard, children_per_parent: 1 }
 editable_scope: { slot: STATE/skills/dgm-agent, reader: STATE/AGENTS.md }
 state: { h0_version, h0_sha256, reader_sha256 }
 artifact: skills/dgm-agent/ in the Target's Agent State
@@ -132,7 +132,7 @@ Report:
 
 - the archive: every variant with its version, parent, generation, selection mode and score, and the variants that failed measurement with their reasons;
 - the best variant: its score, its delta against H_0, and its package diff against H_0's files;
-- the parent-selection trajectory: each generation's mode, the parent drawn and the weights behind the draw;
+- the parent-selection trajectory: each generation's mode, the pool, the weights behind the draw and the parent drawn, so every draw can be recomputed from the archive;
 - the Modifiers: how many ran, their tokens as far as recorded, and every dropped edit with the reason;
 - the calibration and noise observations if the Benchmark contract names any;
 - the sources: the paper, the reference implementation and the revision recorded at initialization;

@@ -12,7 +12,7 @@ as given, never generate it.
 | Benchmark | `precise-summary`: the six cases defined below, `runs = 1` |
 | Target | `create: summary_writer`; when that id is taken, the next free one of `summary_writer_2`, `summary_writer_3`, … (an existing writer may hold an earlier run's package) |
 | H_0 package | `strategy.md` (solve the task directly from the statement, one short paragraph), `examples.md` (`entries: []`), `checklist.md` (`checks: []`) |
-| Parameters | 2 generations, alternating selection (gen 1 greedy on H_1, gen 2 weighted random), children per parent 1 |
+| Parameters | 2 generations, parent selection `score_child_prop` (weighted random, §C.2), children per parent 1 |
 | Budget | (1 + 2) × 6 × 1 = 18 Target executions and 2 Modifier calls |
 
 If `PROJECT_DIR/agents/default_agent/app/data/benchmark/precise-summary/` exists, reuse it
@@ -73,12 +73,17 @@ Judge `summary.md` in the Workspace only; a missing or empty file scores 0.
 ## Run
 
 1. Initialize H_0 (`references/initialization.md`), snapshot, and measure generation 0's matrix.
-2. Generation 1, greedy: the parent is H_1. Dispatch the Modifier with H_1's package, its archive
-   record and the failed cases' public statements; apply the surviving edits, snapshot, measure.
-3. Generation 2, weighted random: draw the parent from the archive by the smoke weights; the
-   Modifier proposes against that parent; apply, snapshot, measure.
-4. Restore the best variant, and report the archive (both generations with their selection modes),
-   both matrices, the best variant with its delta against H_1, and the cost.
+2. Generation 1: the archive holds one admitted variant, H_1, so the weighted draw is H_1.
+   Dispatch the Modifier with H_1's package, its archive record and the failed cases' public
+   statements; apply the surviving edits, snapshot, measure, and admit the child whatever it
+   scored.
+3. Generation 2: draw the parent from the archive by the selection weights. H_1 and
+   generation 1's child are both in the pool: a child that scored below H_1 keeps a smaller,
+   non-zero weight. Record both weights; the Modifier proposes against the drawn parent; apply,
+   snapshot, measure.
+4. Restore the best variant, and report the archive (both generations with their selection
+   records and weights), both matrices, the best variant with its delta against H_1, and the
+   cost.
 
 An improvement is the demo's happy path, not its success condition: the demo checks that the loop
 runs end to end with every record in place. A tie or a loss is reported as it measured.
