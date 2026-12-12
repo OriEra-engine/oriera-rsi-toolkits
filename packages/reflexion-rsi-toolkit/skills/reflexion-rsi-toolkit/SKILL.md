@@ -5,7 +5,7 @@ description: >-
   dedicated optimization Session: after every measured trial a Reflector distills the score
   matrix and the failed cases' public statements into one short written reflection, the Target
   carries the reflection buffer into its next trial, and the best-scoring trial is kept.
-version: 2026.11.24.1
+version: 2026.12.13.1
 ---
 
 # Reflexion
@@ -87,7 +87,7 @@ scope: the reflection buffer this run declares
 adaptations: [<each departure and its reason>]
 ```
 
-Keep in OUT, append-only: every Reflector prompt and raw reply, every reflection as applied or the reason it was dropped, every measurement with its cells and Session ids, and every failure.
+Keep in OUT, append-only: every Reflector prompt and raw reply, every reflection as applied or the reason it was dropped, every measurement with its cells and Session ids, and every failure. The buffer record is part of this: for every applied reflection, the digest of `BUFFER` before and after it was applied and the State version published; from trial 2 on, for every trial, the Session id and Trace event in which the Target read `BUFFER` before acting. A reflection that was applied but never read has not been tested, and the report says so.
 
 **Versions and snapshots.** A new State version is one more than the highest of the current `version`, every `SNAPSHOTS/v<N>.tar.gz`, and every version the scoreboard records for the Target; versions only increase, and a measured or abandoned number is never reused. Snapshot each State before you measure it, and stop if the snapshot cannot be made. The archive holds `agent_state/` without its vault, as the Web App's snapshots do; an existing snapshot of the same version is kept, never overwritten:
 
@@ -122,6 +122,7 @@ Report:
 
 - the per-trial scores in order, with each trial's State version and buffer digest;
 - the reflections: how many were written and applied, how many dropped, and the drops' reasons;
+- the buffer record: for each applied reflection its write (buffer digest before and after, State version), and for each trial from 2 on its read (Session id and Trace event), naming every trial in which the Target never read `BUFFER`;
 - the best trial: its score, its delta against H_0, and its snapshot version restored last;
 - the buffer's final entry count against `K`;
 - the sources: the paper, the reference implementation and the revision recorded at initialization;

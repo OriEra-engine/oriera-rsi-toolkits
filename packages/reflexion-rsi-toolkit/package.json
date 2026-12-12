@@ -1,6 +1,6 @@
 {
   "name": "reflexion-rsi-toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "The Reflexion RSI Toolkit: Reflexion (Shinn et al., 2023) run the way the paper does — after every measured trial a Reflector distills the score matrix and the failed cases' statements into one written reflection in the Target's episodic buffer, the Target reads that buffer before its next trial, and the best-scoring trial is kept.",
   "keywords": [
