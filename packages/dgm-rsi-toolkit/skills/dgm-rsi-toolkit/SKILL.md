@@ -2,8 +2,9 @@
 name: dgm-rsi-toolkit
 description: >-
   Organize a Darwin Gödel Machine (Sakana AI, 2025) experiment with a dedicated optimization
-  Session: an archive holds the Target's harness variants, parents are drawn from it by score
-  and case-pass diversity, a fresh Modifier session edits the parent's files into one candidate,
+  Session: an archive holds the Target's harness variants, parents are drawn from it by
+  weighted random over sigmoid-scaled score and admitted-child count, a fresh Modifier
+  session edits the parent's files into one candidate,
   every candidate is measured on the frozen Benchmark, and every valid child joins the archive
   for open-ended, multi-branch search.
 version: 2026.12.13.1
@@ -15,7 +16,7 @@ version: 2026.12.13.1
 
 You are the outer experiment **Organizer**. Prepare the environment, launch a dedicated inner Penguin **Optimizer**, collect its best harness, and arrange testing and reporting. The Optimizer owns the archive, parent selection, candidate proposals, review, measurements and admission. The **Target** runs the candidate harness. Keep these three Agents separate.
 
-DGM evolves the **harness** of a frozen policy with no weight updates: every candidate is the parent's file package plus the edits one fresh Modifier session proposed for it, measured on the same frozen Benchmark. The archive keeps every valid child, so a branch that scores below its parent can still be explored later; parents are drawn from the archive by score and case-pass diversity, which is what makes the search open-ended and multi-branch. Run the method the way the paper does; every departure is a declared adaptation reported at the end.
+DGM evolves the **harness** of a frozen policy with no weight updates: every candidate is the parent's file package plus the edits one fresh Modifier session proposed for it, measured on the same frozen Benchmark. The archive keeps every valid child, so a branch that scores below its parent can still be explored later; parents are drawn from the archive by the paper's §C.2 weighting, which is what makes the search open-ended and multi-branch. Run the method the way the paper does; every departure is a declared adaptation reported at the end.
 
 ## Before you start
 
@@ -36,7 +37,7 @@ If the message only names this Skill, ask for the Target and the Benchmark, and 
 | `T`: generations | 80 in the paper's reported runs | 2 |
 | archive | every valid child stays archived and parent-eligible (§3, Algorithm 1) | the same |
 | parent selection | weighted random by sigmoid-scaled score and admitted-child count, every archived variant keeping a non-zero probability (§C.2; greedy-only is the §A.3 ablation, DGM Greedy) | the same; `parent_selection: greedy` runs the ablation |
-| diversity signal | embedding similarity of agent code and performance | Jaccard distance of case-level pass sets (declared adaptation: no embeddings in this harness) |
+| diversity signal | none in the §C.2 parent-selection weighting | none — the draw is weighted random over the §C.2 weights only |
 | children per parent | 1 candidate per selected parent per iteration | 1 |
 | evaluator | SWE-bench Verified / Polyglot via the paper's unit-test harness | this Project's frozen Benchmark through the shared evaluation protocol |
 | early stop | none in the source | stop at a complete 100.00 matrix |
@@ -79,7 +80,7 @@ test_benchmark_id: <id or null>
 case_ids: [<case ids>]
 runs: <k>
 runtime: { target: { provider, model_id, thinking_level }, modifier: { provider, model_id } }
-parameters: { generations: <T>, parent_selection: score_child_prop, diversity: case_pass_jaccard, children_per_parent: 1 }
+parameters: { generations: <T>, parent_selection: score_child_prop, children_per_parent: 1 }
 editable_scope: { slot: STATE/skills/dgm-agent, reader: STATE/AGENTS.md }
 state: { h0_version, h0_sha256, reader_sha256 }
 artifact: skills/dgm-agent/ in the Target's Agent State
@@ -137,5 +138,5 @@ Report:
 - the calibration and noise observations if the Benchmark contract names any;
 - the sources: the paper, the reference implementation and the revision recorded at initialization;
 - the cost of every role as far as it is recorded: Target trials from the evaluation records, and Organizer, Optimizer and Modifier Sessions from their own usage without double counting children; say which parts are unknown;
-- the adaptations: State-only editable scope, target harness and model, Benchmark metric and aggregation, the Jaccard diversity signal in place of embeddings, parameters and budget used, and whether a held-out split was evaluated. Do not claim the paper's published SWE-bench or Polyglot numbers;
+- the adaptations: State-only editable scope, target harness and model, Benchmark metric and aggregation, parameters and budget used, and whether a held-out split was evaluated. Do not claim the paper's published SWE-bench or Polyglot numbers;
 - where to look: complete case-level measurements appear in the Evaluation Center under `<agent_id> · <model_id> · <thinking_level>`; OUT retains the archive, all measurements, proposals and failures.
